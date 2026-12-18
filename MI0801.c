@@ -94,7 +94,7 @@ uint8_t Wait_For_Image_Ready(uint8_t timeout) {
 
 
 
-uint8_t Get_Status(void) {
+uint8_t Get_Status(void) { 
     //Bit 1: READOUT_TO_SLOW
     //Bit 2: SENXOR_IF_ERROR
     //Bit 3: CAPTURE_ERROR
@@ -205,7 +205,7 @@ uint8_t Get_Frame_Rate_Divider(void) {
 
 
 
-void Set_Frame_Mode(uint8_t frame_mode) {
+void Set_Frame_Mode(uint8_t frame_mode) { //Writing to the Continuous Stream bit restarts the image capturing, couldn't find that in the datasheet.)
     I2C_Write(FRAME_MODE, frame_mode & (GET_SINGLE_FRAME | NO_HEADER | CONTINUOUS_STREAM));
 }
 

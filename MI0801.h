@@ -7,7 +7,7 @@
 
 // SPI Defines
 #define SPI_PORT spi0
-#define SPI_SPEED 12500000 //12.5 MHz
+#define SPI_SPEED 12500000 //12.5 MHz (Testing showed this to be a reasonably fast speed that was reliable)
 #define PIN_MISO 4
 #define PIN_CS   5
 #define PIN_SCK  2
