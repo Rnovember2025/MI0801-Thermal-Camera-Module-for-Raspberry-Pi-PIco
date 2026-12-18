@@ -4,6 +4,7 @@
 //  - Test every function to ensure it works as expected
 //  - Document anomalies found that are not included in the datasheet
 //  - Add a few more functions to make interfacing easier
+//  - Get rid of hard wired pin connections (make it versatile)
 //  - Sleep (but not yet)
 
 void Start_SPI(void) {
