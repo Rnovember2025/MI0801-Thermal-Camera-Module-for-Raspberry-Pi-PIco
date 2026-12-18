@@ -6,7 +6,7 @@
 
 This module provides an interface between a **Raspberry Pi Pico (1)** and the **MI0801 Thermal Camera Module** available from Waveshare. ([This One](https://www.waveshare.com/thermal-44-camera-module.htm?sku=31940)) This code is written using the **C programming language**, and is meant to be used in projects built on the standard **Raspberry Pi Pico SDK**.
 
-While I have not tested it yet, there is no reason that this code could not easily be addapted to work with the Raspberry Pi Pico 2, or with a different camera using the same onboard image processor, the MI48xx.
+While I have not tested it yet, there is no reason that this code could not easily be adapted to work with the Raspberry Pi Pico 2, or with a different camera using the same onboard image processor, the MI48xx.
 
 This module provides access to the internal registers to be able to read and set any setting and mode available on the camera. There are a couple unexpected quirks with this camera that I didn't find mentioned in the datasheet that I will document here as well.
 
