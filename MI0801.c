@@ -1,7 +1,10 @@
 #include "MI0801.h"
 
 //To Do:
-//    - Make sure that the GPIO pin READY_PIN is used to signal data ready, not the status register.
+//  - Test every function to ensure it works as expected
+//  - Document anomalies found that are not included in the datasheet
+//  - Add a few more functions to make interfacing easier
+//  - Sleep (but not yet)
 
 void Start_SPI(void) {
     // SPI initialisation. 
