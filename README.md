@@ -16,7 +16,7 @@ This module provides access to the internal registers to be able to read and set
 
 For more information, see the datasheets for the thermal camera (MI0801), the image processor chip (MI48xx), and Waveshares Wiki.
 
-[Documentation](Documentation.md)
+[Documentation](Documentation.md)  
 [MI0801 Datasheet](https://files.waveshare.com/wiki/Thermal_Camera_Module/MI0801--Datasheet--v1.0.5.pdf)  
 [MI48xx Datasheet](https://files.waveshare.com/wiki/Thermal_Camera_Module/MI48x3--Datasheet--v3.1.3..pdf)  
 [Waveshare Wiki](https://www.waveshare.com/wiki/Thermal-Camera-Module)
