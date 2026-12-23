@@ -10,7 +10,7 @@ The MI0801 Thermal Camera uses two communication types: I2C and SPI. I2C is used
 
 ## \#Defines
 
-```
+```C
 // SPI Defines
 #define SPI_PORT spi0  
 #define SPI_SPEED 12500000
@@ -23,14 +23,14 @@ These define statements select the SPI port used on the Raspberry Pi Pico, and t
 
 ---
 
-```
+```C
 #define REP_TX_DATA 0x0000
 ```
 This define sets the required dummy data that is transmitted during an SPI read. The camera module requires **0x0000** to be sent for every two bytes read over SPI.
 
 ---
 
-```
+```C
 // I2C defines
 #define I2C_PORT i2c1
 #define I2C_SPEED 100*1000
@@ -41,14 +41,14 @@ These define statements select the I2C port used on the Raspberry Pi Pico, and t
 
 ---
 
-```
+```C
 #define I2C_DEVICE_ADDR 0x40
 ```
 This is the I2C address of the Thermal Camera Module. There is a secondary address this camera also uses, **0x41**. This can be used if **0x40** is not available on the Pico for some reason.
 
 ---
 
-```
+```C
 // GPIO Pin defines
 #define READY_PIN 12
 #define RESET_PIN 13
@@ -60,7 +60,7 @@ The Ready pin is a signal from the thermal camera module used to indicate that a
 
 ## Register \#Defines
 
-```
+```C
 #define FRAME_MODE              0xB1
     #define GET_SINGLE_FRAME                0b00000001
     #define CONTINUOUS_STREAM               0b00000010
@@ -74,7 +74,7 @@ These defines provide bitmaps for easy readability of code. Bits 2-4 and 6-7 are
 
 ---
 
-```
+```C
 #define FW_VERSION_1            0xB2
 #define FW_VERSION_2            0xB3
 ```
@@ -82,7 +82,7 @@ The **FW_VERSION_1** register provides the major and minor firmware version numb
 
 ---
 
-```
+```C
 #define FRAME_RATE              0xB4
 ```
 This register sets frame rate divisor, controlling the speed at which frames are made available according to the equation  
@@ -91,7 +91,7 @@ In the **FRAME_RATE** register, **Bits 0-6** are the **FRAME_RATE_DIVISOR**, and
 
 ---
 
-```
+```C
 #define SLEEP_MODE              0xB5
     #define PERIOD_X100                     0b01000000
     #define SLEEP                           0b10000000
@@ -100,7 +100,7 @@ This register controls the sleep mode parameters for the thermal camera. **Bits 
 
 ---
 
-```
+```C
 #define STATUS                  0xB6
     #define READOUT_TO_SLOW                 0b00000010
     #define SENXOR_IF_ERROR                 0b00000100
@@ -114,7 +114,7 @@ The **STATUS** register contains information about errors and system status. **B
 
 ---
 
-```
+```C
 #define CLK_SPEED               0xB7
     #define CLK_SLOW_DOWN                   0b00000001
 ```
@@ -122,7 +122,7 @@ Setting **Bit 0** to zero reduces the internal clock speed by half, which lowers
 
 ---
 
-```
+```C
 #define SENSITIVITY_FACTOR      0xC2
 #define EMISSIVITY              0xCA
 #define OFFSET_CORR             0xCB
@@ -131,7 +131,7 @@ These registers allow the raw thermal camera data to be modified to correct for 
 
 ---
 
-```
+```C
 #define SENSOR_TYPE             0xBA
 #define SENXOR_ID_64            0xE0
 ```
@@ -139,7 +139,7 @@ These registers contain information about the camera type and unique ID. The cam
 
 ---
 
-```
+```C
 #define FILTER_CONTROL          0xD0
     #define TEMPORAL_ENABLE                 0b00000001
     #define TEMPORAL_INITIATE               0b00000010
@@ -157,8 +157,13 @@ Setting **Bit 2** of the **FILTER_CONTROL** register high enables the rolling av
 
 ---
 
-```
+```C
 #define USER_FLASH_CTRL         0xD8
     #define USER_FLASH_ENABLE               0b00000001
 ```
 Setting **Bit 0** of this register high gives access to user flash, at addresses **0x00** through **0x7F**. This bit must be set low to enable regular register access.
+
+---
+
+## Functions
+
